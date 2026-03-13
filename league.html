@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://t1.daumcdn.net/media/kraken/sports/2ce1fd3/commonCSSBundle.merged.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://t1.daumcdn.net/media/kraken/sports/2ce1fd3/scoreCSS.merged.css"
+    />
+    <style>
+      body {
+        margin: 10px;
+        padding: 10px;
+      }
+      .section_record * {
+        font-family:
+          Helvetica Neue,
+          Apple SD Gothic Neo,
+          Malgun Gothic,
+          dotum,
+          sans-serif;
+        letter-spacing: -1px;
+        color: #000;
+      }
+
+      .section_record .result_team {
+        position: relative;
+      }
+
+      .section_record .box_record {
+        position: relative;
+        width: 1100px;
+        margin: 0 auto;
+      }
+
+      .box_record .wrap_table {
+        position: relative;
+        border-top: 1px solid #494949;
+        margin-bottom: 22px;
+        padding-top: 43px;
+        background-color: #f7f7f7;
+        box-sizing: border-box;
+      }
+
+      .box_record .wrap_table:last-of-type {
+        margin-bottom: 30px;
+      }
+
+      .box_record .inner_table {
+        overflow-y: auto;
+        border-top: 1px solid #ededed;
+        border-bottom: 1px solid #eaeaea;
+        background-color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section_record">
+      <div class="result_team">
+        <span class="time_now"></span>
+        <div id="recordList" class="box_record record_kbo">
+          <h4 class="tit_record">종합 순위</h4>
+          <div class="wrap_table" data-index="0">
+            <div class="inner_table">
+              <em class="emph_group"><span class="txt_group"></span>그룹</em>
+              <table class="tbl_record">
+                <caption class="ir_caption">
+                  순위 결과표
+                </caption>
+                <colgroup>
+                  <col class="col1" />
+                  <col class="col2" />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col" class="th_rank">
+                      <span class="txt_col">순위</span>
+                    </th>
+                    <th scope="col" class="th_name">
+                      <span class="txt_col">팀</span>
+                    </th>
+                    <th
+                      scope="col"
+                      data-sort="game"
+                      data-whole-sort=""
+                      data-key=""
+                      data-order=""
+                      data-text=""
+                      data-decimal=""
+                      data-rank="true"
+                      class=""
+                    >
+                      <span class="btn_sort">경기</span>
+                    </th>
+                    <th
+                      scope="col"
+                      data-sort="win"
+                      data-whole-sort=""
+                      data-key=""
+                      data-order=""
+                      data-text=""
+                      data-decimal=""
+                      data-rank="true"
+                      class=""
+                    >
+                      <span class="btn_sort">승</span>
+                    </th>
+                    <th
+                      scope="col"
+                      data-sort="draw"
+                      data-whole-sort=""
+                      data-key=""
+                      data-order=""
+                      data-text=""
+                      data-decimal=""
+                      data-rank="true"
+                      class=""
+                    >
+                      <span class="btn_sort">무</span>
+                    </th>
+                    <th
+                      scope="col"
+                      data-sort="loss"
+                      data-whole-sort=""
+                      data-key=""
+                      data-order=""
+                      data-text=""
+                      data-decimal=""
+                      data-rank="true"
+                      class=""
+                    >
+                      <span class="btn_sort">패</span>
+                    </th>
+                    <th
+                      scope="col"
+                      data-sort="rank"
+                      data-whole-sort=""
+                      data-key="wpct"
+                      data-order="asc"
+                      data-text=""
+                      data-decimal="3"
+                      data-rank="true"
+                      class=""
+                    >
+                      <span class="btn_sort sort_on">승률</span>
+                    </th>
+                    <th
+                      scope="col"
+                      data-sort="gb"
+                      data-whole-sort=""
+                      data-key=""
+                      data-order=""
+                      data-text=""
+                      data-decimal=""
+                      data-rank="true"
+                      class=""
+                    >
+                      <span class="btn_sort">게임차</span>
+                    </th>
+                    <th
+                      scope="col"
+                      data-sort="streak"
+                      data-whole-sort=""
+                      data-key=""
+                      data-order=""
+                      data-text=""
+                      data-decimal=""
+                      data-rank="true"
+                      class=""
+                    >
+                      <span class="btn_sort">연속</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      async function loadRank() {
+        const res = await fetch(
+          'https://prof-jwchi.github.io/kopo-front2026/Json/baseball.json',
+        );
+        const data = await res.json();
+        const tbody = document.querySelector('tbody');
+
+        data.list.forEach((t) => {
+          const r = t.rank;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td class = "td_rank">${r.rank}</td>
+                        <td class = "td_name">
+                            <a href="/team/kbo/${t.teamId}" class="link_thumb">
+                                <div class="wrap_thumb"><img src=${t.imageUrl} width="32" height="32" alt="nameMain"></div>
+                                <span class="txt_name">${t.shortNameKo}<span class="ico_comm5"></span></span></a></td><td data-field="game">${r.game}</td>
+                                <td data-field="win">${r.win}</td>
+                                <td data-field="draw">${r.draw}</td>
+                                <td data-field="loss">${r.loss}</td>
+                                <td data-field="wpct">${r.wpct}</td>
+                                <td data-field="gb">${r.gb}</td>
+                                <td data-field="streak">${r.streak}</td>`;
+          tbody.appendChild(tr);
+        });
+      }
+      loadRank();
+    </script>
+  </body>
+</html>
